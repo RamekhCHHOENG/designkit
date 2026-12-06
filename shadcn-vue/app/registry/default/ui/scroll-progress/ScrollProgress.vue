@@ -56,6 +56,7 @@ const isHorizontal = computed(() => props.orientation === "horizontal");
   <div
     data-slot="scroll-progress"
     role="progressbar"
+    aria-label="Scroll progress"
     :aria-valuenow="Math.round(progress * 100)"
     :aria-valuemin="0"
     :aria-valuemax="100"

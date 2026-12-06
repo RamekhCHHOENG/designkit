@@ -19,3 +19,5 @@ export function TimePickerExample() {
     </div>
   );
 }
+
+export default TimePickerExample;

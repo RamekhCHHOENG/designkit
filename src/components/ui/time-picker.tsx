@@ -39,15 +39,22 @@ export function TimePicker({
   const [isOpen, setIsOpen] = React.useState(false);
   const containerRef = React.useRef<HTMLDivElement>(null);
 
-  // Close when clicking outside
+  // Close when clicking outside or pressing Escape
   React.useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setIsOpen(false);
       }
     };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   // Parse current time into parts
@@ -97,19 +104,32 @@ export function TimePicker({
     onValueChange?.(result);
   };
 
+  const displayTime = React.useMemo(() => {
+    if (!currentTime) return "";
+    const hh = String(parsed.hours).padStart(2, "0");
+    const mm = String(parsed.minutes).padStart(2, "0");
+    const ss = String(parsed.seconds).padStart(2, "0");
+    return useSeconds ? `${hh}:${mm}:${ss}` : `${hh}:${mm}`;
+  }, [currentTime, parsed, useSeconds]);
+
   const handlePreset = (presetVal: string) => {
     const d = new Date();
+    const apply24h = (hour24: number, min: number, sec: number) => {
+      const period: "AM" | "PM" = hour24 >= 12 ? "PM" : "AM";
+      const h = format === "12" ? (hour24 % 12 === 0 ? 12 : hour24 % 12) : hour24;
+      updateTime(h, min, sec, period);
+    };
     if (presetVal === "NOW") {
-      updateTime(d.getHours(), d.getMinutes(), d.getSeconds(), d.getHours() >= 12 ? "PM" : "AM");
+      apply24h(d.getHours(), d.getMinutes(), d.getSeconds());
     } else if (presetVal === "IN_15") {
       d.setMinutes(d.getMinutes() + 15);
-      updateTime(d.getHours(), d.getMinutes(), d.getSeconds(), d.getHours() >= 12 ? "PM" : "AM");
+      apply24h(d.getHours(), d.getMinutes(), d.getSeconds());
     } else if (presetVal === "IN_60") {
       d.setHours(d.getHours() + 1);
-      updateTime(d.getHours(), d.getMinutes(), d.getSeconds(), d.getHours() >= 12 ? "PM" : "AM");
+      apply24h(d.getHours(), d.getMinutes(), d.getSeconds());
     } else {
-      const [h, m] = presetVal.split(":").map(Number);
-      updateTime(h, m, 0, h >= 12 ? "PM" : "AM");
+      const [h = 0, m = 0] = presetVal.split(":").map(Number);
+      apply24h(h, m, 0);
     }
   };
 
@@ -129,10 +149,12 @@ export function TimePicker({
   }, [minuteStep]);
 
   return (
-    <div ref={containerRef} className={cn("relative inline-block w-full sm:w-64", className)}>
+    <div ref={containerRef} data-slot="time-picker" className={cn("relative inline-block w-full sm:w-64", className)}>
       <button
         type="button"
         disabled={disabled}
+        aria-expanded={isOpen}
+        aria-haspopup="dialog"
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
           "flex h-9 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-colors",
@@ -142,8 +164,8 @@ export function TimePicker({
       >
         <div className="flex items-center gap-2">
           <Clock className="size-4 text-muted-foreground" />
-          <span className={currentTime ? "font-mono font-medium text-foreground" : "text-muted-foreground"}>
-            {currentTime || placeholder}
+          <span className={displayTime ? "font-mono font-medium text-foreground" : "text-muted-foreground"}>
+            {displayTime || placeholder}
           </span>
         </div>
         <span className="text-[11px] font-semibold text-muted-foreground/80 uppercase">

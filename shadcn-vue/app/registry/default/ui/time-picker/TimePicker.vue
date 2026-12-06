@@ -78,26 +78,43 @@ const minuteList = computed(() => {
   return arr;
 });
 
+const displayTime = computed(() => {
+  if (!props.modelValue) return "";
+  const hh = String(parsed.value.hours).padStart(2, "0");
+  const mm = String(parsed.value.minutes).padStart(2, "0");
+  return `${hh}:${mm}`;
+});
+
 function handleClickOutside(e: MouseEvent) {
   if (containerRef.value && !containerRef.value.contains(e.target as Node)) {
     isOpen.value = false;
   }
 }
 
+function handleKeyDown(e: KeyboardEvent) {
+  if (e.key === "Escape") {
+    isOpen.value = false;
+  }
+}
+
 onMounted(() => {
   document.addEventListener("mousedown", handleClickOutside);
+  document.addEventListener("keydown", handleKeyDown);
 });
 
 onUnmounted(() => {
   document.removeEventListener("mousedown", handleClickOutside);
+  document.removeEventListener("keydown", handleKeyDown);
 });
 </script>
 
 <template>
-  <div ref="containerRef" :class="cn('relative inline-block w-full sm:w-64', props.class)">
+  <div ref="containerRef" data-slot="time-picker" :class="cn('relative inline-block w-full sm:w-64', props.class)">
     <button
       type="button"
       :disabled="disabled"
+      :aria-expanded="isOpen"
+      aria-haspopup="dialog"
       @click="isOpen = !isOpen"
       :class="
         cn(
@@ -109,7 +126,7 @@ onUnmounted(() => {
     >
       <div class="flex items-center gap-2">
         <ClockIcon class="size-4 text-muted-foreground" />
-        <span class="font-mono font-medium text-foreground">{{ modelValue }}</span>
+        <span class="font-mono font-medium text-foreground">{{ displayTime || modelValue }}</span>
       </div>
       <span class="text-[11px] font-semibold text-muted-foreground/80 uppercase">
         {{ format === "12" ? parsed.period : "24H" }}

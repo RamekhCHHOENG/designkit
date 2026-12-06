@@ -24,3 +24,5 @@ export function TerminalExample() {
     </div>
   );
 }
+
+export default TerminalExample;

@@ -146,6 +146,10 @@ import PopconfirmExample from "@/components/examples/PopconfirmExample.vue";
 import TerminalExample from "@/components/examples/TerminalExample.vue";
 import ScrollProgressExample from "@/components/examples/ScrollProgressExample.vue";
 import ScrollShadowExample from "@/components/examples/ScrollShadowExample.vue";
+import ThemeProviderExample from "@/components/examples/ThemeProviderExample.vue";
+import SaasDashboardExample from "@/components/examples/SaasDashboardExample.vue";
+import AiWorkbenchExample from "@/components/examples/AiWorkbenchExample.vue";
+import BillingPortalExample from "@/components/examples/BillingPortalExample.vue";
 
 export interface CatalogExample {
   slug: string;
@@ -174,6 +178,7 @@ export const NEW_COMPONENTS: ReadonlySet<string> = new Set([
   "terminal",
   "scroll-progress",
   "scroll-shadow",
+  "theme-provider",
 ]);
 
 export const GROUPS: Record<string, string> = {
@@ -187,6 +192,7 @@ export const GROUPS: Record<string, string> = {
   separator: "Layout",
   sidebar: "Layout",
   spotlight: "Layout",
+  "theme-provider": "Layout",
 
   button: "Forms",
   "button-group": "Forms",
@@ -615,7 +621,10 @@ export const catalog: CatalogEntry[] = [
     title: "Tabs",
     group: "Navigation",
     categorySlug: "tabs",
-    examples: [{ slug: "tabs", title: "Tabs", component: TabsExample, sourceKey: "TabsExample" }],
+    examples: [
+      { slug: "tabs", title: "Tabs", component: TabsExample, sourceKey: "TabsExample" },
+      { slug: "tabs-billing", title: "Billing & Plan Portal", component: BillingPortalExample, sourceKey: "BillingPortalExample" },
+    ],
   },
   {
     slug: "stepper",
@@ -718,7 +727,10 @@ export const catalog: CatalogEntry[] = [
     slug: "card",
     title: "Card",
     group: "Data display",
-    examples: [{ slug: "card", title: "Card", component: CardExample, sourceKey: "CardExample" }],
+    examples: [
+      { slug: "card", title: "Card", component: CardExample, sourceKey: "CardExample" },
+      { slug: "card-saas-dashboard", title: "SaaS Telemetry Dashboard", component: SaasDashboardExample, sourceKey: "SaasDashboardExample" },
+    ],
   },
   {
     slug: "carousel",
@@ -1128,7 +1140,10 @@ export const catalog: CatalogEntry[] = [
     slug: "chat-container",
     title: "Chat Container",
     group: "Content",
-    examples: [{ slug: "chat-container", title: "Chat Container", component: ChatContainerExample, sourceKey: "ChatContainerExample" }],
+    examples: [
+      { slug: "chat-container", title: "Chat Container", component: ChatContainerExample, sourceKey: "ChatContainerExample" },
+      { slug: "chat-container-workbench", title: "AI Engineering Workbench", component: AiWorkbenchExample, sourceKey: "AiWorkbenchExample" },
+    ],
   },
   {
     slug: "card-choice",
@@ -1177,6 +1192,12 @@ export const catalog: CatalogEntry[] = [
     title: "Scroll Shadow",
     group: "Layout",
     examples: [{ slug: "scroll-shadow", title: "Scroll Shadow", component: ScrollShadowExample, sourceKey: "ScrollShadowExample" }],
+  },
+  {
+    slug: "theme-provider",
+    title: "Theme Provider",
+    group: "Layout",
+    examples: [{ slug: "theme-provider", title: "Theme Provider", component: ThemeProviderExample, sourceKey: "ThemeProviderExample" }],
   },
 ].map((entry) => ({
   ...entry,

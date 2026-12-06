@@ -50,7 +50,7 @@ export function ChatContainer({
   }, [children, autoScroll, userHasScrolledUp]);
 
   return (
-    <div className={cn("relative flex h-full w-full flex-col overflow-hidden bg-background", className)} {...props}>
+    <div data-slot="chat-container" className={cn("relative flex h-full w-full flex-col overflow-hidden bg-background", className)} {...props}>
       <div
         ref={scrollRef}
         onScroll={handleScroll}
@@ -117,6 +117,7 @@ export function ChatMessage({
 
   return (
     <div
+      data-slot="chat-message"
       className={cn(
         "group flex w-full gap-3 text-sm",
         isUser ? "flex-row-reverse" : "flex-row",
@@ -161,6 +162,7 @@ export function ChatMessage({
             <div className="flex items-center gap-1 rounded-md border bg-muted/40 px-1.5 py-0.5 text-[11px] text-muted-foreground select-none">
               <button
                 type="button"
+                aria-label="Previous response"
                 disabled={branchIndex <= 0}
                 onClick={() => onBranchChange?.(branchIndex - 1)}
                 className="hover:text-foreground disabled:opacity-40"
@@ -172,6 +174,7 @@ export function ChatMessage({
               </span>
               <button
                 type="button"
+                aria-label="Next response"
                 disabled={branchIndex >= branchTotal - 1}
                 onClick={() => onBranchChange?.(branchIndex + 1)}
                 className="hover:text-foreground disabled:opacity-40"
@@ -216,12 +219,13 @@ export function ChatMessageActions({
   };
 
   return (
-    <div className={cn("flex items-center gap-0.5 text-muted-foreground", className)} {...props}>
+    <div data-slot="chat-message-actions" className={cn("flex items-center gap-0.5 text-muted-foreground", className)} {...props}>
       {textToCopy && (
         <button
           type="button"
           onClick={handleCopy}
           title="Copy response"
+          aria-label="Copy response"
           className="flex size-6 items-center justify-center rounded hover:bg-muted hover:text-foreground transition-colors"
         >
           {copied ? <Check className="size-3 text-emerald-500" /> : <Copy className="size-3" />}
@@ -233,6 +237,7 @@ export function ChatMessageActions({
           type="button"
           onClick={onThumbsUp}
           title="Good response"
+          aria-label="Good response"
           className="flex size-6 items-center justify-center rounded hover:bg-muted hover:text-foreground transition-colors"
         >
           <ThumbsUp className="size-3" />
@@ -244,6 +249,7 @@ export function ChatMessageActions({
           type="button"
           onClick={onThumbsDown}
           title="Poor response"
+          aria-label="Poor response"
           className="flex size-6 items-center justify-center rounded hover:bg-muted hover:text-foreground transition-colors"
         >
           <ThumbsDown className="size-3" />
@@ -255,6 +261,7 @@ export function ChatMessageActions({
           type="button"
           onClick={onRegenerate}
           title="Regenerate response"
+          aria-label="Regenerate response"
           className="flex size-6 items-center justify-center rounded hover:bg-muted hover:text-foreground transition-colors"
         >
           <RotateCcw className="size-3" />

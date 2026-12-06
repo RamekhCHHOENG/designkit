@@ -29,3 +29,5 @@ export function ToolCallCardExample() {
     </div>
   );
 }
+
+export default ToolCallCardExample;

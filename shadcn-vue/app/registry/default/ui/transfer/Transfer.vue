@@ -136,6 +136,7 @@ function moveAllLeft() {
         <input
           v-model="searchLeft"
           type="text"
+          :aria-label="`Search ${titles[0]}`"
           placeholder="Search..."
           class="w-full rounded-md border bg-muted/20 pl-7 pr-2 py-1 text-xs outline-none focus:border-primary/50"
         />
@@ -143,35 +144,35 @@ function moveAllLeft() {
 
       <ul class="flex-1 max-h-56 overflow-auto p-1.5 flex flex-col gap-0.5">
         <template v-if="filteredLeft.length > 0">
-          <li
-            v-for="item in filteredLeft"
-            :key="item.key"
-            :class="
-              cn(
-                'flex items-start gap-2.5 rounded-lg px-2.5 py-1.5 text-xs cursor-pointer select-none transition-colors',
-                item.disabled && 'opacity-40 cursor-not-allowed',
-                selectedLeft.has(item.key) ? 'bg-primary/10 text-primary font-medium' : 'text-foreground hover:bg-muted'
-              )
-            "
-            @click="!item.disabled && toggleLeftItem(item.key)"
-          >
-            <input
-              type="checkbox"
-              :checked="selectedLeft.has(item.key)"
-              :disabled="item.disabled"
-              class="mt-0.5 size-3.5 rounded border-muted-foreground/40 accent-primary cursor-pointer"
-            />
-            <div class="flex flex-col min-w-0">
-              <span class="truncate">{{ item.title }}</span>
-              <span v-if="item.description" class="text-[10px] text-muted-foreground truncate">
-                {{ item.description }}
-              </span>
-            </div>
+          <li v-for="item in filteredLeft" :key="item.key">
+            <label
+              :class="
+                cn(
+                  'flex items-start gap-2.5 rounded-lg px-2.5 py-1.5 text-xs cursor-pointer select-none transition-colors',
+                  item.disabled && 'opacity-40 cursor-not-allowed',
+                  selectedLeft.has(item.key) ? 'bg-primary/10 text-primary font-medium' : 'text-foreground hover:bg-muted'
+                )
+              "
+            >
+              <input
+                type="checkbox"
+                :checked="selectedLeft.has(item.key)"
+                :disabled="item.disabled"
+                class="mt-0.5 size-3.5 rounded border-muted-foreground/40 accent-primary cursor-pointer"
+                @change="!item.disabled && toggleLeftItem(item.key)"
+              />
+              <div class="flex flex-col min-w-0">
+                <span class="truncate">{{ item.title }}</span>
+                <span v-if="item.description" class="text-[10px] text-muted-foreground truncate">
+                  {{ item.description }}
+                </span>
+              </div>
+            </label>
           </li>
         </template>
-        <div v-else class="py-8 text-center text-xs text-muted-foreground">
+        <li v-else class="py-8 text-center text-xs text-muted-foreground list-none">
           No items
-        </div>
+        </li>
       </ul>
     </div>
 
@@ -181,6 +182,7 @@ function moveAllLeft() {
         type="button"
         :disabled="leftItems.length === 0"
         title="Move all right"
+        aria-label="Move all right"
         class="flex size-7 items-center justify-center rounded-lg border bg-background text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-30 disabled:pointer-events-none transition-all shadow-2xs"
         @click="moveAllRight"
       >
@@ -190,6 +192,7 @@ function moveAllLeft() {
         type="button"
         :disabled="selectedLeft.size === 0"
         title="Move selected right"
+        aria-label="Move selected right"
         class="flex size-7 items-center justify-center rounded-lg border bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-30 disabled:pointer-events-none transition-all shadow-2xs"
         @click="moveRight"
       >
@@ -199,6 +202,7 @@ function moveAllLeft() {
         type="button"
         :disabled="selectedRight.size === 0"
         title="Move selected left"
+        aria-label="Move selected left"
         class="flex size-7 items-center justify-center rounded-lg border bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-30 disabled:pointer-events-none transition-all shadow-2xs"
         @click="moveLeft"
       >
@@ -208,6 +212,7 @@ function moveAllLeft() {
         type="button"
         :disabled="rightItems.length === 0"
         title="Move all left"
+        aria-label="Move all left"
         class="flex size-7 items-center justify-center rounded-lg border bg-background text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-30 disabled:pointer-events-none transition-all shadow-2xs"
         @click="moveAllLeft"
       >
@@ -229,6 +234,7 @@ function moveAllLeft() {
         <input
           v-model="searchRight"
           type="text"
+          :aria-label="`Search ${titles[1]}`"
           placeholder="Search..."
           class="w-full rounded-md border bg-muted/20 pl-7 pr-2 py-1 text-xs outline-none focus:border-primary/50"
         />
@@ -236,35 +242,35 @@ function moveAllLeft() {
 
       <ul class="flex-1 max-h-56 overflow-auto p-1.5 flex flex-col gap-0.5">
         <template v-if="filteredRight.length > 0">
-          <li
-            v-for="item in filteredRight"
-            :key="item.key"
-            :class="
-              cn(
-                'flex items-start gap-2.5 rounded-lg px-2.5 py-1.5 text-xs cursor-pointer select-none transition-colors',
-                item.disabled && 'opacity-40 cursor-not-allowed',
-                selectedRight.has(item.key) ? 'bg-primary/10 text-primary font-medium' : 'text-foreground hover:bg-muted'
-              )
-            "
-            @click="!item.disabled && toggleRightItem(item.key)"
-          >
-            <input
-              type="checkbox"
-              :checked="selectedRight.has(item.key)"
-              :disabled="item.disabled"
-              class="mt-0.5 size-3.5 rounded border-muted-foreground/40 accent-primary cursor-pointer"
-            />
-            <div class="flex flex-col min-w-0">
-              <span class="truncate">{{ item.title }}</span>
-              <span v-if="item.description" class="text-[10px] text-muted-foreground truncate">
-                {{ item.description }}
-              </span>
-            </div>
+          <li v-for="item in filteredRight" :key="item.key">
+            <label
+              :class="
+                cn(
+                  'flex items-start gap-2.5 rounded-lg px-2.5 py-1.5 text-xs cursor-pointer select-none transition-colors',
+                  item.disabled && 'opacity-40 cursor-not-allowed',
+                  selectedRight.has(item.key) ? 'bg-primary/10 text-primary font-medium' : 'text-foreground hover:bg-muted'
+                )
+              "
+            >
+              <input
+                type="checkbox"
+                :checked="selectedRight.has(item.key)"
+                :disabled="item.disabled"
+                class="mt-0.5 size-3.5 rounded border-muted-foreground/40 accent-primary cursor-pointer"
+                @change="!item.disabled && toggleRightItem(item.key)"
+              />
+              <div class="flex flex-col min-w-0">
+                <span class="truncate">{{ item.title }}</span>
+                <span v-if="item.description" class="text-[10px] text-muted-foreground truncate">
+                  {{ item.description }}
+                </span>
+              </div>
+            </label>
           </li>
         </template>
-        <div v-else class="py-8 text-center text-xs text-muted-foreground">
+        <li v-else class="py-8 text-center text-xs text-muted-foreground list-none">
           No items
-        </div>
+        </li>
       </ul>
     </div>
   </div>

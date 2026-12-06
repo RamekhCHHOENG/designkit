@@ -105,6 +105,7 @@ export function PromptInput({
                 <button
                   type="button"
                   onClick={() => onRemoveAttachment(file.id)}
+                  aria-label={`Remove ${file.name}`}
                   className="p-0.5 rounded-full hover:bg-muted-foreground/20 text-muted-foreground hover:text-foreground"
                 >
                   <X className="size-3" />
@@ -123,6 +124,7 @@ export function PromptInput({
           onChange={handleChange}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
+          aria-label={props["aria-label"] ?? placeholder}
           rows={1}
           disabled={disabled}
           className="w-full resize-none bg-transparent outline-none text-sm placeholder:text-muted-foreground leading-relaxed min-h-[36px]"

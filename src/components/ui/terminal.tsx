@@ -35,6 +35,10 @@ export function Terminal({
   const [inputVal, setInputVal] = React.useState("");
   const [internalCommands, setInternalCommands] = React.useState<TerminalCommand[]>(commands);
 
+  React.useEffect(() => {
+    setInternalCommands(commands);
+  }, [commands]);
+
   const handleCopy = async () => {
     const text = internalCommands
       .map((c) => `$ ${c.command}\n${c.output || ""}`)
@@ -57,6 +61,7 @@ export function Terminal({
 
   return (
     <div
+      data-slot="terminal"
       className={cn(
         "rounded-xl border border-zinc-800 bg-[#09090b] text-zinc-100 font-mono text-xs shadow-2xl overflow-hidden select-text",
         className
@@ -85,6 +90,7 @@ export function Terminal({
               type="button"
               onClick={handleCopy}
               title="Copy terminal commands"
+              aria-label="Copy terminal commands"
               className="flex size-5 items-center justify-center rounded text-zinc-400 hover:text-zinc-100 transition-colors"
             >
               {copied ? <Check className="size-3 text-emerald-400" /> : <Copy className="size-3" />}
@@ -122,6 +128,7 @@ export function Terminal({
             <span className="text-emerald-400 font-bold select-none">$</span>
             <input
               type="text"
+              aria-label="Terminal command input"
               value={inputVal}
               onChange={(e) => setInputVal(e.target.value)}
               placeholder="type a command..."

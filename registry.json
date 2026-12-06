@@ -1732,6 +1732,20 @@
       ]
     },
     {
+      "name": "theme-provider",
+      "type": "registry:ui",
+      "title": "Theme Provider",
+      "dependencies": [
+        "lucide-react@^0.562.0"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/theme-provider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "thinking-block",
       "type": "registry:ui",
       "title": "Thinking Block",

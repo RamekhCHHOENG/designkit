@@ -1,6 +1,7 @@
 import React, { Component, lazy, Suspense, useEffect, useMemo, useState, type ComponentType, type ErrorInfo, type ReactNode } from "react";
 import { categories, type ComponentCategory } from "@/config/components";
-import { CheckIcon, CopyIcon, Maximize2 } from "lucide-react";
+import { CheckIcon, CopyIcon, Maximize2, SearchIcon, SparklesIcon } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -275,30 +276,100 @@ function CategoryGrid({
   );
 }
 
+const PRODUCTION_SHOWCASES = [
+  {
+    title: "SaaS Telemetry Dashboard",
+    description: "KPI statistics, delta badges, sparklines, API bar list, category bar & 24-day SLA tracker.",
+    href: "#card",
+    badge: "Analytics",
+  },
+  {
+    title: "AI Engineering Workbench",
+    description: "Live chat stream with model selector, thinking block, tool-call execution & prompt input.",
+    href: "#chat-container",
+    badge: "AI Agent",
+  },
+  {
+    title: "Billing & Plan Portal",
+    description: "Interactive plan & add-on radio/checkbox cards, seat quotas, and popconfirm cancellation.",
+    href: "#tabs",
+    badge: "Billing",
+  },
+  {
+    title: "Edge Deployments Explorer",
+    description: "Searchable multi-framework deployments table with status filters & copyable IDs.",
+    href: "#table",
+    badge: "Data",
+  },
+  {
+    title: "CI/CD Release & Diff Console",
+    description: "Multi-stage release stepper, install snippet, live terminal output, and unified code diff.",
+    href: "#terminal",
+    badge: "DevOps",
+  },
+  {
+    title: "Workspace Settings Modal",
+    description: "Tabbed settings modal with theme switcher, tag domains, password token & 2FA switch.",
+    href: "#dialog",
+    badge: "Settings",
+  },
+] as const;
+
 // ---------------------------------------------------------------------------
 // Examples overview (no category selected)
 // ---------------------------------------------------------------------------
 function ExamplesOverview({ onSelect }: { onSelect: (slug: string) => void }) {
   return (
-    <article className="mx-auto flex w-full max-w-4xl flex-col gap-8 px-6 py-10">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-3xl font-semibold tracking-tight">Origin UI Examples</h1>
+    <article className="mx-auto flex w-full max-w-4xl flex-col gap-10 px-6 py-10">
+      <section className="flex flex-col gap-4">
+        <div className="flex items-center gap-2">
+          <SparklesIcon className="size-4 text-primary" />
+          <h2 className="text-lg font-semibold tracking-tight">Production Composite Showcases</h2>
+        </div>
         <p className="text-sm text-muted-foreground">
-          {categories.reduce((s, c) => s + c.components.length, 0)} real-world component examples across {categories.length} categories, vendored from Origin UI.
+          Multi-component real-world application workflows designed to adapt seamlessly across Apple, Vercel, Linear,
+          Stripe, Supabase, GitHub, and Raycast themes.
         </p>
-      </header>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-        {categories.map((cat) => (
-          <button
-            key={cat.slug}
-            onClick={() => onSelect(cat.slug)}
-            className="rounded-lg border p-3 text-left text-sm hover:bg-muted flex items-center justify-between"
-          >
-            <span>{cat.name}</span>
-            <span className="text-xs text-muted-foreground">{cat.components.length}</span>
-          </button>
-        ))}
-      </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {PRODUCTION_SHOWCASES.map((item) => (
+            <a
+              key={item.title}
+              href={item.href}
+              className="flex flex-col gap-2 rounded-xl border bg-card p-4 text-left transition-colors hover:border-foreground/40 hover:bg-muted/40"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-semibold">{item.title}</span>
+                <Badge variant="secondary" className="text-[10px] shrink-0">
+                  {item.badge}
+                </Badge>
+              </div>
+              <p className="text-xs leading-relaxed text-muted-foreground">{item.description}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <header className="flex flex-col gap-1">
+          <h1 className="text-2xl font-semibold tracking-tight">Origin UI Component Gallery</h1>
+          <p className="text-sm text-muted-foreground">
+            {categories.reduce((s, c) => s + c.components.length, 0)} real-world component examples across {categories.length} categories.
+          </p>
+        </header>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {categories.map((cat) => (
+            <button
+              key={cat.slug}
+              type="button"
+              onClick={() => onSelect(cat.slug)}
+              className="rounded-lg border p-3 text-left text-sm hover:bg-muted flex items-center justify-between"
+            >
+              <span>{cat.name}</span>
+              <span className="text-xs text-muted-foreground">{cat.components.length}</span>
+            </button>
+          ))}
+        </div>
+      </section>
     </article>
   );
 }
@@ -313,9 +384,26 @@ function ExamplesSidebar({
   activeCategorySlug: string | null;
   onSelect: (slug: string | null) => void;
 }) {
+  const [search, setSearch] = useState("");
+  const filteredCategories = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return categories;
+    return categories.filter((c) => c.name.toLowerCase().includes(q));
+  }, [search]);
+
   return (
     <aside className="sticky top-14 hidden h-[calc(100svh-3.5rem)] w-64 shrink-0 overflow-y-auto border-r px-4 py-6 md:block">
+      <label className="mb-4 flex items-center gap-2 rounded-md border px-2.5 py-1.5 text-sm text-muted-foreground">
+        <SearchIcon className="size-4 shrink-0" />
+        <input
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Filter categories..."
+          className="w-full bg-transparent text-foreground outline-none placeholder:text-muted-foreground"
+        />
+      </label>
       <button
+        type="button"
         onClick={() => onSelect(null)}
         className={`mb-4 block w-full rounded-md px-2 py-1.5 text-left text-sm font-medium hover:bg-muted ${
           activeCategorySlug === null ? "bg-muted text-foreground" : "text-muted-foreground"
@@ -324,9 +412,10 @@ function ExamplesSidebar({
         All Examples
       </button>
       <nav className="flex flex-col gap-1">
-        {categories.map((cat) => (
+        {filteredCategories.map((cat) => (
           <button
             key={cat.slug}
+            type="button"
             onClick={() => onSelect(cat.slug)}
             className={`flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-sm hover:bg-muted ${
               activeCategorySlug === cat.slug
@@ -338,6 +427,9 @@ function ExamplesSidebar({
             <span className="text-xs opacity-60">{cat.components.length}</span>
           </button>
         ))}
+        {filteredCategories.length === 0 && (
+          <p className="px-2 text-xs text-muted-foreground">No matching categories.</p>
+        )}
       </nav>
     </aside>
   );

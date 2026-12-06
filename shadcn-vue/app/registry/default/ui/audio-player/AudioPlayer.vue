@@ -170,6 +170,8 @@ onUnmounted(() => {
       <div class="relative">
         <button
           type="button"
+          :aria-label="`Playback speed ${playbackRate}x`"
+          :aria-expanded="showSpeedMenu"
           class="rounded-md border bg-muted/30 px-1.5 py-0.5 text-[10px] font-mono font-medium hover:bg-muted text-muted-foreground"
           @click="showSpeedMenu = !showSpeedMenu"
         >
@@ -177,7 +179,7 @@ onUnmounted(() => {
         </button>
         <div
           v-if="showSpeedMenu"
-          class="absolute right-0 top-full mt-1 z-50 flex flex-col rounded-lg border bg-popover p-1 shadow-md text-xs bg-background"
+          class="absolute right-0 top-full mt-1 z-50 flex flex-col rounded-lg border bg-popover text-popover-foreground p-1 shadow-md text-xs"
         >
           <button
             v-for="r in [0.75, 1, 1.25, 1.5, 2]"
@@ -234,6 +236,7 @@ onUnmounted(() => {
         <button
           type="button"
           title="Rewind 15s"
+          aria-label="Rewind 15 seconds"
           class="flex size-7 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
           @click="skip(-15)"
         >
@@ -242,6 +245,8 @@ onUnmounted(() => {
 
         <button
           type="button"
+          :title="isPlaying ? 'Pause' : 'Play'"
+          :aria-label="isPlaying ? 'Pause' : 'Play'"
           class="flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-transform active:scale-95 shadow-xs"
           @click="togglePlay"
         >
@@ -252,6 +257,7 @@ onUnmounted(() => {
         <button
           type="button"
           title="Forward 15s"
+          aria-label="Forward 15 seconds"
           class="flex size-7 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
           @click="skip(15)"
         >
@@ -263,6 +269,8 @@ onUnmounted(() => {
       <div class="flex items-center gap-1.5">
         <button
           type="button"
+          :title="isMuted || volume === 0 ? 'Unmute' : 'Mute'"
+          :aria-label="isMuted || volume === 0 ? 'Unmute' : 'Mute'"
           class="text-muted-foreground hover:text-foreground transition-colors"
           @click="toggleMute"
         >
@@ -274,6 +282,7 @@ onUnmounted(() => {
           min="0"
           max="1"
           step="0.05"
+          aria-label="Volume"
           :value="isMuted ? 0 : volume"
           class="w-14 h-1 rounded-full appearance-none bg-muted accent-primary cursor-pointer"
           @input="handleVolumeChange"

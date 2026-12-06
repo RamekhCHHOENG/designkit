@@ -52,6 +52,8 @@ function toggleExpand(id: string | number) {
     <div
       v-for="(step, idx) in steps"
       :key="step.id"
+      role="article"
+      :aria-label="step.name"
       class="relative flex gap-3.5 group"
     >
       <!-- Timeline Connector Line -->
@@ -82,10 +84,12 @@ function toggleExpand(id: string | number) {
 
       <!-- Step Content Area -->
       <div class="flex-1 pb-6 pt-1">
-        <div
+        <button
+          type="button"
+          :aria-expanded="step.details ? Boolean(expandedSteps[step.id]) : undefined"
           :class="
             cn(
-              'flex items-center justify-between p-2.5 rounded-lg border bg-card/60 hover:bg-muted/40 cursor-pointer transition-all',
+              'flex w-full items-center justify-between p-2.5 rounded-lg border bg-card/60 hover:bg-muted/40 cursor-pointer text-left transition-all outline-none focus-visible:ring-2 focus-visible:ring-ring',
               activeStepId === step.id && 'ring-1 ring-primary border-primary/50',
               step.status === 'error' && 'border-rose-500/30 bg-rose-500/5'
             )
@@ -141,7 +145,7 @@ function toggleExpand(id: string | number) {
               "
             />
           </div>
-        </div>
+        </button>
 
         <!-- Collapsible Details Payload -->
         <div

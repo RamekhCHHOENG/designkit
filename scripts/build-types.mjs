@@ -22,7 +22,8 @@ for (const line of lines) {
   // Remap relative path from ../components to ./components and add .js for ESM Node16/NodeNext
   let updated = line
     .replace('from "../components/ui/', 'from "./components/ui/')
-    .replace('from "./utils"', 'from "./lib/utils.js"');
+    .replace('from "./utils"', 'from "./lib/utils.js"')
+    .replace('from "./themes"', 'from "./lib/themes.js"');
 
   if (updated.includes('from "./components/ui/')) {
     updated = updated.replace(/(";|" };)/, (m) => (m === '";' ? '.js";' : '.js" };'));

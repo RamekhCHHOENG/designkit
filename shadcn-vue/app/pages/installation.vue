@@ -103,7 +103,26 @@ useSeoMeta({
     </section>
 
     <section class="flex flex-col gap-3">
-      <h2 class="text-lg font-medium">2. Configure CSS & Design Tokens</h2>
+      <h2 class="text-lg font-medium">2. Choose a Curated Design Theme (Apple, Vercel, Linear &amp; more)</h2>
+      <p class="text-sm text-muted-foreground">
+        Install <code class="rounded bg-muted px-1 py-0.5 text-xs">@ramekhchhoeng/designkit</code> to share the exact same
+        Apple, Vercel, Linear, Stripe, Supabase, GitHub, and Raycast OKLCH themes across every Nuxt 4 and React app in
+        your workspace:
+      </p>
+      <pre class="overflow-auto rounded-lg border bg-muted p-4 text-xs font-mono"><code>// nuxt.config.ts
+export default defineNuxtConfig({
+  css: [
+    "~/assets/css/tailwind.css",
+    // Pick a single preset:
+    "@ramekhchhoeng/designkit/themes/apple.css",
+    // Or load all 8 themes and switch via data-theme="vercel" | "linear" | "stripe":
+    // "@ramekhchhoeng/designkit/themes.css",
+  ],
+});</code></pre>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="text-lg font-medium">3. Configure Base Tailwind &amp; Custom Tokens</h2>
       <p class="text-sm text-muted-foreground">Import the theme tokens in your application entry:</p>
       <pre class="overflow-auto rounded-lg border bg-muted p-4 text-xs font-mono"><code>@import "tailwindcss";
 @import "@fontsource-variable/geist";

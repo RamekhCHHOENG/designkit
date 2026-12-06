@@ -104,10 +104,14 @@ export const AutoComplete = React.forwardRef<HTMLInputElement, AutoCompleteProps
 
       if (e.key === "ArrowDown") {
         e.preventDefault();
-        setHighlightedIndex((prev) => (prev + 1) % Math.max(1, filteredOptions.length));
+        if (filteredOptions.length > 0) {
+          setHighlightedIndex((prev) => (prev + 1) % filteredOptions.length);
+        }
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
-        setHighlightedIndex((prev) => (prev - 1 + filteredOptions.length) % Math.max(1, filteredOptions.length));
+        if (filteredOptions.length > 0) {
+          setHighlightedIndex((prev) => (prev - 1 + filteredOptions.length) % filteredOptions.length);
+        }
       } else if (e.key === "Enter") {
         e.preventDefault();
         if (filteredOptions[highlightedIndex]) {
@@ -137,12 +141,16 @@ export const AutoComplete = React.forwardRef<HTMLInputElement, AutoCompleteProps
     };
 
     return (
-      <div ref={containerRef} className={cn("relative w-full", className)}>
+      <div ref={containerRef} data-slot="auto-complete" className={cn("relative w-full", className)}>
         <div className="relative flex items-center">
           <Search className="absolute left-3 size-4 text-muted-foreground pointer-events-none" />
           <input
             ref={inputRef}
             type="text"
+            role="combobox"
+            aria-expanded={isOpen}
+            aria-autocomplete="list"
+            aria-label={props["aria-label"] ?? placeholder}
             disabled={disabled}
             value={query}
             placeholder={placeholder}
@@ -180,7 +188,10 @@ export const AutoComplete = React.forwardRef<HTMLInputElement, AutoCompleteProps
         </div>
 
         {isOpen && (
-          <div className="absolute z-50 mt-1 max-h-60 w-full overflow-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md outline-none animate-in fade-in-0 zoom-in-95">
+          <div
+            role="listbox"
+            className="absolute z-50 mt-1 max-h-60 w-full overflow-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md outline-none animate-in fade-in-0 zoom-in-95"
+          >
             {filteredOptions.length === 0 ? (
               <div className="py-6 text-center text-xs text-muted-foreground">{emptyMessage}</div>
             ) : (
@@ -191,6 +202,9 @@ export const AutoComplete = React.forwardRef<HTMLInputElement, AutoCompleteProps
                 return (
                   <div
                     key={opt.value + idx}
+                    role="option"
+                    aria-selected={isSelected}
+                    aria-disabled={opt.disabled}
                     onMouseEnter={() => setHighlightedIndex(idx)}
                     onClick={() => handleSelect(opt)}
                     className={cn(

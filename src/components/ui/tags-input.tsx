@@ -116,6 +116,7 @@ export const TagsInput = React.forwardRef<HTMLInputElement, TagsInputProps>(
           <input
             ref={inputRef}
             type="text"
+            aria-label={props["aria-label"] ?? (placeholder || "Add tags")}
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={handleKeyDown}

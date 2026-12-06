@@ -38,3 +38,5 @@ export function PopconfirmExample() {
     </div>
   );
 }
+
+export default PopconfirmExample;

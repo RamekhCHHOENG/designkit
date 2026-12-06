@@ -81,27 +81,39 @@ export function FileDropzone({
 
   return (
     <div className={cn("w-full space-y-3", className)} data-slot="file-dropzone" {...props}>
+      <input
+        ref={inputRef}
+        type="file"
+        aria-label="Upload files"
+        tabIndex={-1}
+        multiple={maxFiles > 1}
+        accept={accept}
+        disabled={disabled}
+        onChange={(e) => handleAddFiles(e.target.files)}
+        className="hidden"
+      />
       <div
+        role="button"
+        tabIndex={disabled ? -1 : 0}
+        aria-disabled={disabled}
+        aria-label="Upload files"
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         onClick={() => !disabled && inputRef.current?.click()}
+        onKeyDown={(e) => {
+          if (!disabled && (e.key === "Enter" || e.key === " ")) {
+            e.preventDefault()
+            inputRef.current?.click()
+          }
+        }}
         className={cn(
-          "flex flex-col items-center justify-center rounded-xl border border-dashed border-border/80 bg-muted/20 p-6 text-center transition-all cursor-pointer",
+          "flex flex-col items-center justify-center rounded-xl border border-dashed border-border/80 bg-muted/20 p-6 text-center transition-all cursor-pointer outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
           "hover:border-primary/50 hover:bg-muted/40",
           isDragOver && "border-primary bg-primary/5 scale-[0.99]",
           disabled && "opacity-50 pointer-events-none cursor-not-allowed"
         )}
       >
-        <input
-          ref={inputRef}
-          type="file"
-          multiple={maxFiles > 1}
-          accept={accept}
-          disabled={disabled}
-          onChange={(e) => handleAddFiles(e.target.files)}
-          className="hidden"
-        />
 
         <div className="flex size-10 items-center justify-center rounded-full bg-muted shadow-xs mb-3 text-muted-foreground">
           <UploadCloudIcon className="size-5" />

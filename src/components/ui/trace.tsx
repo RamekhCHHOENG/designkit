@@ -67,7 +67,12 @@ export function Trace({ steps, activeStepId, onStepClick, className, ...props }:
         const isActive = activeStepId === step.id;
 
         return (
-          <div key={step.id} className="relative flex gap-3.5 group">
+          <div
+            key={step.id}
+            role="article"
+            aria-label={step.name}
+            className="relative flex gap-3.5 group"
+          >
             {/* Timeline Vertical Connector */}
             {!isLast && (
               <div
@@ -83,13 +88,15 @@ export function Trace({ steps, activeStepId, onStepClick, className, ...props }:
 
             {/* Step Content */}
             <div className="flex-1 pb-6 pt-1">
-              <div
+              <button
+                type="button"
+                aria-expanded={step.details ? isExpanded : undefined}
                 onClick={() => {
                   toggleExpand(step.id);
                   onStepClick?.(step);
                 }}
                 className={cn(
-                  "flex items-center justify-between p-2.5 rounded-lg border bg-card/60 hover:bg-muted/40 cursor-pointer transition-all",
+                  "flex w-full items-center justify-between p-2.5 rounded-lg border bg-card/60 hover:bg-muted/40 cursor-pointer text-left transition-all outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   isActive && "ring-1 ring-primary border-primary/50",
                   step.status === "error" && "border-rose-500/30 bg-rose-500/5"
                 )}
@@ -123,7 +130,7 @@ export function Trace({ steps, activeStepId, onStepClick, className, ...props }:
                     />
                   )}
                 </div>
-              </div>
+              </button>
 
               {/* Collapsible Details */}
               {isExpanded && step.details && (

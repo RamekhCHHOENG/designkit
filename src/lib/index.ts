@@ -151,5 +151,7 @@ export * from "../components/ui/popconfirm";
 export * from "../components/ui/terminal";
 export * from "../components/ui/scroll-progress";
 export * from "../components/ui/scroll-shadow";
+export * from "../components/ui/theme-provider";
 
+export * from "./themes";
 export { cn } from "./utils";

@@ -269,6 +269,7 @@ export function VideoPlayer({
             min={0}
             max={duration || 100}
             value={currentTime}
+            aria-label="Seek video"
             onChange={handleSeek}
             className="w-full h-1.5 bg-white/30 rounded-full appearance-none cursor-pointer accent-primary group-hover/slider:h-2 transition-all outline-none"
           />
@@ -325,6 +326,7 @@ export function VideoPlayer({
                 min={0}
                 max={1}
                 step={0.05}
+                aria-label="Volume"
                 value={isMuted ? 0 : volume}
                 onChange={handleVolumeChange}
                 className="w-14 h-1 bg-white/30 rounded-full appearance-none cursor-pointer accent-white outline-none"
@@ -345,6 +347,8 @@ export function VideoPlayer({
                 onClick={() => setShowSpeedMenu(!showSpeedMenu)}
                 className="px-2 py-0.5 rounded hover:bg-white/10 text-[11px] font-mono font-medium transition-colors"
                 title="Playback Speed"
+                aria-label={`Playback speed ${playbackRate}x`}
+                aria-expanded={showSpeedMenu}
               >
                 {playbackRate}x
               </button>

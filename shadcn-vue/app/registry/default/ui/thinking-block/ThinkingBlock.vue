@@ -61,55 +61,56 @@ async function handleCopy(e: MouseEvent) {
       )
     "
   >
-    <button
-      type="button"
-      :aria-expanded="isOpen"
-      class="w-full flex items-center justify-between p-3 text-left hover:bg-muted/50 transition-colors select-none"
-      @click="isOpen = !isOpen"
-    >
-      <div class="flex items-center gap-2">
-        <ChevronRight
-          :class="
-            cn(
-              'size-3.5 text-muted-foreground transition-transform duration-200',
-              isOpen && 'rotate-90'
-            )
-          "
-        />
-        <div class="flex items-center gap-1.5 font-medium text-foreground">
-          <span v-if="isStreaming" class="relative flex size-2">
-            <span
-              class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"
-            />
-            <span
-              class="relative inline-flex rounded-full size-2 bg-primary"
-            />
-          </span>
-          <Sparkles v-else class="size-3.5 text-primary" />
-          <span>{{ title }}</span>
+    <div class="flex items-center justify-between hover:bg-muted/50 transition-colors select-none">
+      <button
+        type="button"
+        :aria-expanded="isOpen"
+        class="flex flex-1 items-center justify-between p-3 pr-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+        @click="isOpen = !isOpen"
+      >
+        <div class="flex items-center gap-2">
+          <ChevronRight
+            :class="
+              cn(
+                'size-3.5 text-muted-foreground transition-transform duration-200',
+                isOpen && 'rotate-90'
+              )
+            "
+          />
+          <div class="flex items-center gap-1.5 font-medium text-foreground">
+            <span v-if="isStreaming" class="relative flex size-2">
+              <span
+                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"
+              />
+              <span
+                class="relative inline-flex rounded-full size-2 bg-primary"
+              />
+            </span>
+            <Sparkles v-else class="size-3.5 text-primary" />
+            <span>{{ title }}</span>
+          </div>
         </div>
-      </div>
 
-      <div class="flex items-center gap-2 text-muted-foreground">
-        <span v-if="tokens">{{ tokens.toLocaleString() }} tokens</span>
-        <template v-if="durationFormatted">
-          <span v-if="tokens">•</span>
-          <span>{{ durationFormatted }}</span>
-        </template>
-
-        <div
-          role="button"
-          tabindex="0"
-          title="Copy thinking output"
-          aria-label="Copy thinking output"
-          class="p-1 rounded hover:bg-background/80 transition-colors text-muted-foreground hover:text-foreground ml-1"
-          @click="handleCopy"
-        >
-          <Check v-if="copied" class="size-3 text-emerald-500" />
-          <Copy v-else class="size-3" />
+        <div class="flex items-center gap-2 text-muted-foreground">
+          <span v-if="tokens">{{ tokens.toLocaleString() }} tokens</span>
+          <template v-if="durationFormatted">
+            <span v-if="tokens">•</span>
+            <span>{{ durationFormatted }}</span>
+          </template>
         </div>
-      </div>
-    </button>
+      </button>
+
+      <button
+        type="button"
+        title="Copy thinking output"
+        aria-label="Copy thinking output"
+        class="mr-2 p-1 rounded hover:bg-background/80 transition-colors text-muted-foreground hover:text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        @click="handleCopy"
+      >
+        <Check v-if="copied" class="size-3 text-emerald-500" />
+        <Copy v-else class="size-3" />
+      </button>
+    </div>
 
     <div
       v-if="isOpen"

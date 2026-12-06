@@ -180,12 +180,14 @@ export function AudioPlayer({
           <button
             type="button"
             onClick={() => setShowSpeedMenu((p) => !p)}
-            className="rounded-md border bg-muted/30 px-1.5 py-0.5 text-[10px] font-mono font-medium hover:bg-muted text-muted-foreground"
+            aria-label={`Playback speed ${playbackRate}x`}
+            aria-expanded={showSpeedMenu}
+            className="rounded-md border bg-muted/30 px-1.5 py-0.5 text-[10px] font-mono font-medium hover:bg-muted text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {playbackRate}x
           </button>
           {showSpeedMenu && (
-            <div className="absolute right-0 top-full mt-1 z-50 flex flex-col rounded-lg border bg-popover p-1 shadow-md text-xs bg-background">
+            <div className="absolute right-0 top-full mt-1 z-50 flex flex-col rounded-lg border bg-popover text-popover-foreground p-1 shadow-md text-xs">
               {[0.75, 1, 1.25, 1.5, 2].map((r) => (
                 <button
                   key={r}
@@ -207,10 +209,25 @@ export function AudioPlayer({
       {/* Waveform Scrubber */}
       <div className="flex flex-col gap-1.5 pt-1">
         <div
-          className="relative flex items-center justify-between h-9 gap-1 cursor-pointer group"
+          role="slider"
+          tabIndex={0}
+          aria-label="Seek audio"
+          aria-valuemin={0}
+          aria-valuemax={Math.round(duration)}
+          aria-valuenow={Math.round(currentTime)}
+          className="relative flex items-center justify-between h-9 gap-1 cursor-pointer group rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight") {
+              e.preventDefault();
+              skip(5);
+            } else if (e.key === "ArrowLeft") {
+              e.preventDefault();
+              skip(-5);
+            }
+          }}
           onClick={(e) => {
             const rect = e.currentTarget.getBoundingClientRect();
-            const ratio = (e.clientX - rect.left) / rect.width;
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / (rect.width || 1)));
             seek(ratio * duration);
           }}
         >
@@ -245,7 +262,8 @@ export function AudioPlayer({
             type="button"
             onClick={() => skip(-15)}
             title="Rewind 15s"
-            className="flex size-7 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+            aria-label="Rewind 15 seconds"
+            className="flex size-7 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <RotateCcw className="size-3.5" />
           </button>
@@ -253,7 +271,9 @@ export function AudioPlayer({
           <button
             type="button"
             onClick={togglePlay}
-            className="flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-transform active:scale-95 shadow-xs"
+            title={isPlaying ? "Pause" : "Play"}
+            aria-label={isPlaying ? "Pause" : "Play"}
+            className="flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-transform active:scale-95 shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {isPlaying ? (
               <Pause className="size-4 fill-current" />
@@ -266,7 +286,8 @@ export function AudioPlayer({
             type="button"
             onClick={() => skip(15)}
             title="Forward 15s"
-            className="flex size-7 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+            aria-label="Forward 15 seconds"
+            className="flex size-7 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <RotateCw className="size-3.5" />
           </button>
@@ -277,7 +298,9 @@ export function AudioPlayer({
           <button
             type="button"
             onClick={toggleMute}
-            className="text-muted-foreground hover:text-foreground transition-colors"
+            title={isMuted || volume === 0 ? "Unmute" : "Mute"}
+            aria-label={isMuted || volume === 0 ? "Unmute" : "Mute"}
+            className="text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
           >
             {isMuted || volume === 0 ? (
               <VolumeX className="size-3.5" />
@@ -290,6 +313,7 @@ export function AudioPlayer({
             min="0"
             max="1"
             step="0.05"
+            aria-label="Volume"
             value={isMuted ? 0 : volume}
             onChange={handleVolumeChange}
             className="w-14 h-1 rounded-full appearance-none bg-muted accent-primary cursor-pointer"

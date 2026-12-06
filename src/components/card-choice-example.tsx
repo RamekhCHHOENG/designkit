@@ -54,3 +54,5 @@ export function CardChoiceExample() {
     </div>
   );
 }
+
+export default CardChoiceExample;

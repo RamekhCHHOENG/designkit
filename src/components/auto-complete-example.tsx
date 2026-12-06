@@ -28,3 +28,5 @@ export function AutoCompleteExample() {
     </div>
   );
 }
+
+export default AutoCompleteExample;

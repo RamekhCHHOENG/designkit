@@ -293,6 +293,7 @@ function handleKeyDown(e: KeyboardEvent) {
           min="0"
           :max="duration || 100"
           :value="currentTime"
+          aria-label="Seek video"
           class="w-full h-1.5 bg-white/30 rounded-full appearance-none cursor-pointer accent-primary group-hover/slider:h-2 transition-all outline-none"
           @input="handleSeek"
         />
@@ -343,6 +344,7 @@ function handleKeyDown(e: KeyboardEvent) {
               min="0"
               max="1"
               step="0.05"
+              aria-label="Volume"
               :value="isMuted ? 0 : volume"
               class="w-14 h-1 bg-white/30 rounded-full appearance-none cursor-pointer accent-white outline-none"
               @input="handleVolumeChange"

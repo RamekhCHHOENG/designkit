@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.4.0
+
+### Minor Changes
+
+- **8 Curated Design System Themes (React & Nuxt/Vue Parity):**
+  - Added 8 production-ready, WCAG AA+ verified OKLCH themes across light and dark modes: **DesignKit (Default)**, **Apple (Cupertino HIG)**, **Vercel (Geist)**, **Linear**, **Stripe**, **Supabase**, **GitHub (Primer)**, and **Raycast**.
+  - Published standalone theme CSS exports for React, Next.js, Vite, Nuxt 3/4, and Vue 3 workspaces: `@ramekhchhoeng/designkit/themes.css` and `@ramekhchhoeng/designkit/themes/{apple,vercel,linear,stripe,supabase,github,raycast,default}.css` (also bundled via `data-theme="..."` inside `styles.css`).
+  - Added `DesignKitThemeProvider`, `useDesignKitTheme`, `ThemePresetPicker`, `THEME_PRESETS`, `DESIGNKIT_THEMES`, `applyDesignKitTheme`, `presetToCss`, and `allPresetsToCss` to the public React package API.
+  - Added matching Vue/Nuxt `useDesignKitTheme` composable, header `ThemePresetSwitcher`, and full interactive `/themes` (`#themes`) studio page in `shadcn-vue/`.
+- **Production Examples & 100% Catalog Coverage:**
+  - Added missing examples for `DesignKitLogo`, `Direction`, `EChart`, `Message`, `MessageScroller`, and `ThemeProvider` — bringing React catalog coverage to 138/138 components with live interactive previews.
+  - Added 6 multi-component production showcases in React (`CardSaasDashboardExample`, `ChatContainerWorkbenchExample`, `TabsBillingPortalExample`, `TableDeploymentsExample`, `TerminalReleaseConsoleExample`, `DialogWorkspaceSettingsExample`) and 4 matching Vue showcases (`SaasDashboardExample`, `AiWorkbenchExample`, `BillingPortalExample`, `ThemeProviderExample`).
+- **Component Verification, Accessibility & UI/UX Polish:**
+  - Fixed missing `export default` on all 10 v1.3.0 React showcase examples (`auto-complete`, `card-choice`, `chat-container`, `popconfirm`, `scroll-progress`, `scroll-shadow`, `terminal`, `time-picker`, `tool-call-card`, `tree-select`).
+  - Fixed critical WCAG accessibility, keyboard navigation, and logic issues across React & Vue primitives (`AudioPlayer`, `VideoPlayer`, `FileDropzone`, `FileTree`, `ThinkingBlock`, `ChatContainer`, `ScrollProgress`, `NumberInput`, `PromptInput`, `TagsInput`, `Trace`, `Transfer`, `Item`, `MultiSelect`, `Combobox`, `Progress`, `ToolCallCard`, `TreeSelect`, `Popconfirm`, `AutoComplete`, `TimePicker`, `Terminal`).
+  - Upgraded React and Vue docs with live header theme switcher, `⌘K` Quick Search dialog, mobile navigation drawer, Desktop/Tablet/Mobile viewport preview controls, full-screen preview modal, and Prev/Next pagination.
+  - Expanded automated verification to 118 Vitest tests (including full 138-component runtime render + strict axe-core a11y + theme contrast + interaction suites), 1,542 React & 1,369 Vue static checks, 618 registry items, and E2E Vite React 19 & Next.js 15 consumer builds.
+
 ## 1.3.0
 
 ### Minor Changes

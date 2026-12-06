@@ -110,6 +110,7 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
           <button
             type="button"
             tabIndex={-1}
+            aria-label="Decrease value"
             disabled={disabled || (currentValue !== undefined && currentValue <= min)}
             onClick={handleDecrement}
             className="flex h-full w-7 items-center justify-center text-muted-foreground hover:text-foreground border-r border-input disabled:opacity-30 outline-none"
@@ -123,6 +124,7 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
           type="text"
           inputMode="decimal"
           role="spinbutton"
+          aria-label={!props.id && !props["aria-labelledby"] ? (props["aria-label"] ?? (props.placeholder || "Number input")) : props["aria-label"]}
           aria-valuenow={currentValue}
           aria-valuemin={min !== -Infinity ? min : undefined}
           aria-valuemax={max !== Infinity ? max : undefined}
@@ -147,6 +149,7 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
           <button
             type="button"
             tabIndex={-1}
+            aria-label="Increase value"
             disabled={disabled || (currentValue !== undefined && currentValue >= max)}
             onClick={handleIncrement}
             className="flex h-full w-7 items-center justify-center text-muted-foreground hover:text-foreground border-l border-input disabled:opacity-30 outline-none"
@@ -160,6 +163,7 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
             <button
               type="button"
               tabIndex={-1}
+              aria-label="Increase value"
               disabled={disabled || (currentValue !== undefined && currentValue >= max)}
               onClick={handleIncrement}
               className="flex flex-1 items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/50 disabled:opacity-30 outline-none"
@@ -169,6 +173,7 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
             <button
               type="button"
               tabIndex={-1}
+              aria-label="Decrease value"
               disabled={disabled || (currentValue !== undefined && currentValue <= min)}
               onClick={handleDecrement}
               className="flex flex-1 items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/50 disabled:opacity-30 outline-none"

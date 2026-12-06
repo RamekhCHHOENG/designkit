@@ -58,3 +58,5 @@ export function TreeSelectExample() {
     </div>
   );
 }
+
+export default TreeSelectExample;

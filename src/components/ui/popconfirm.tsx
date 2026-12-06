@@ -93,7 +93,7 @@ export function Popconfirm({
   }[variant];
 
   return (
-    <div ref={anchorRef} className="relative inline-block">
+    <div ref={anchorRef} data-slot="popconfirm" className="relative inline-block">
       {React.cloneElement(children as React.ReactElement<any>, {
         onClick: handleTriggerClick,
         "aria-expanded": isOpen,
@@ -102,6 +102,8 @@ export function Popconfirm({
       {isOpen && (
         <div
           ref={popoverRef}
+          role="alertdialog"
+          aria-label={title}
           className={cn(
             "absolute z-50 bottom-full left-1/2 -translate-x-1/2 mb-2 w-72 rounded-xl border bg-popover p-3.5 text-popover-foreground shadow-lg outline-none animate-in fade-in-0 zoom-in-95",
             className
@@ -134,10 +136,10 @@ export function Popconfirm({
               onClick={handleConfirm}
               disabled={loading}
               className={cn(
-                "rounded-md px-2.5 py-1 text-xs font-medium text-primary-foreground shadow-2xs transition-colors",
+                "rounded-md px-2.5 py-1 text-xs font-medium shadow-2xs transition-colors",
                 variant === "destructive"
                   ? "bg-destructive hover:bg-destructive/90 text-destructive-foreground"
-                  : "bg-primary hover:bg-primary/90"
+                  : "bg-primary hover:bg-primary/90 text-primary-foreground"
               )}
             >
               {loading ? "..." : okText}

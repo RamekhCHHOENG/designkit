@@ -369,6 +369,7 @@ const MultipleSelector = ({
   return (
     <Command
       ref={dropdownRef}
+      data-slot="multiselect"
       {...commandProps}
       onKeyDown={(e) => {
         handleKeyDown(e)
@@ -436,6 +437,7 @@ const MultipleSelector = ({
           <CommandPrimitive.Input
             {...inputProps}
             ref={inputRef}
+            aria-label={inputProps?.["aria-label"] ?? (placeholder || "Select options")}
             value={inputValue}
             disabled={disabled}
             onValueChange={(val) => {
@@ -499,20 +501,20 @@ const MultipleSelector = ({
           )}
           data-state={open ? "open" : "closed"}
         >
-          {open && (
-            <CommandList
-              className="bg-popover text-popover-foreground shadow-lg outline-hidden"
-              onMouseLeave={() => {
-                setOnScrollbar(false)
-              }}
-              onMouseEnter={() => {
-                setOnScrollbar(true)
-              }}
-              onMouseUp={() => {
-                inputRef?.current?.focus()
-              }}
-            >
-              {isLoading ? (
+          <CommandList
+            className="bg-popover text-popover-foreground shadow-lg outline-hidden"
+            onMouseLeave={() => {
+              setOnScrollbar(false)
+            }}
+            onMouseEnter={() => {
+              setOnScrollbar(true)
+            }}
+            onMouseUp={() => {
+              inputRef?.current?.focus()
+            }}
+          >
+            {open &&
+              (isLoading ? (
                 <>{loadingIndicator}</>
               ) : (
                 <>
@@ -562,9 +564,8 @@ const MultipleSelector = ({
                     </CommandGroup>
                   ))}
                 </>
-              )}
-            </CommandList>
-          )}
+              ))}
+          </CommandList>
         </div>
       </div>
     </Command>

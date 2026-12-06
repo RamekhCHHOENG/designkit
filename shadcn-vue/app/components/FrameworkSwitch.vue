@@ -31,15 +31,15 @@ const reactUrl = computed(() => {
 </script>
 
 <template>
-  <div class="flex items-center gap-0.5 rounded-full border border-border bg-muted/50 p-0.5 text-sm">
+  <div class="flex items-center gap-0.5 rounded-full border border-border bg-muted/50 p-0.5 text-sm shrink-0">
     <a
       :href="reactUrl"
       class="rounded-full px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
     >
-      shadcn/ui
+      React
     </a>
     <span class="rounded-full bg-background px-2.5 py-1 text-xs font-medium text-foreground shadow-sm">
-      shadcn-vue
+      Nuxt / Vue
     </span>
   </div>
 </template>

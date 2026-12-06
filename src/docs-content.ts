@@ -20,35 +20,36 @@ export interface DocPage {
 const REGISTRY = "https://designkit-smoky.vercel.app"
 
 const changelog: Block[] = [
-  { type: "h2", text: "Unreleased" },
+  { type: "h2", text: "1.4.0" },
   { type: "h3", text: "Added" },
   {
     type: "list",
     items: [
-      "**Blocks** — 65 copy-and-paste blocks: 16 sidebars, 5 logins, 5 signups, 5 OTP forms, 32 calendars, a dashboard and a products table.",
-      "**Charts** — 70 Recharts examples (area, bar, line, pie, radar, radial, tooltip) with a Code view for each.",
-      "**One-command installs** — every component, block and chart is a shadcn registry item served from `/r/<name>.json` (544 items). Install commands appear on component pages and in each block's and chart's Code view.",
-      "**ECharts examples** — 344 examples from the Apache ECharts gallery (290 regular and 54 3D/WebGL) on the Charts page (a second tab next to Recharts), searchable by category, each with a Code view and an install command, plus the new `echart` component that runs them.",
-      "**Themes** — pick an accent color, base gray and radius, preview it on real components in light and dark, and copy the CSS variables.",
-      "**Form** — `form.tsx` built on `react-hook-form` and zod (copy-in registry component).",
-      "**Docs** — Theming, Dark mode, CLI & Registry, Forms and this changelog.",
-    ],
-  },
-  { type: "h3", text: "Changed" },
-  {
-    type: "list",
-    items: [
-      "Recharts is now 3.10; chart examples were updated for its stricter types.",
-      "Registry items pin each npm dependency to the version range DesignKit is built with, so a new major release of a dependency can't break an install.",
-      "The header is driven by a section list (Blocks, Charts, Themes, Docs).",
+      "**8 Curated Design System Themes** — Apple (Cupertino HIG), Vercel (Geist), Linear, Stripe, Supabase, GitHub (Primer), Raycast, and DesignKit Default, all WCAG AA+ calibrated in OKLCH across light and dark modes.",
+      "**Multi-Framework Theme CSS Exports** — `@ramekhchhoeng/designkit/themes.css` and individual `@ramekhchhoeng/designkit/themes/<id>.css` stylesheets usable directly in React, Next.js, Vite, Nuxt 3/4, and Vue 3 workspaces.",
+      "**DesignKitThemeProvider & ThemePresetPicker** — First-class React theme provider, hook (`useDesignKitTheme`), and picker UI, paired with Nuxt/Vue `useDesignKitTheme` composable and full Vue Themes studio page.",
+      "**Production Composite Examples** — Added SaaS Telemetry Dashboard, AI Engineering Workbench, Billing & Plan Portal, Edge Deployments Explorer, CI/CD Release Console, and Workspace Settings modal examples, plus filled all missing primitive demos so 138/138 components have live interactive previews.",
+      "**Docs UI/UX Upgrades** — Live header theme switcher, `⌘K` Quick Search palette, responsive mobile navigation drawer, Desktop/Tablet/Mobile viewport preview toggles, full-screen preview modal, and Prev/Next component pagination.",
     ],
   },
   { type: "h3", text: "Fixed" },
   {
     type: "list",
     items: [
-      "`@tanstack/react-table` 9 broke the dashboard block on install — the block is written for v8 and the item now pins `^8.21.3`.",
-      "Legend and label typings in six chart examples and one block under the latest Recharts.",
+      "Restored `export default` across all 10 v1.3.0 React example modules (`auto-complete`, `card-choice`, `chat-container`, `popconfirm`, `scroll-progress`, `scroll-shadow`, `terminal`, `time-picker`, `tool-call-card`, `tree-select`).",
+      "Resolved critical accessibility & keyboard issues across 14 core primitives in both React and Vue (`AudioPlayer`, `VideoPlayer`, `FileDropzone`, `FileTree`, `ThinkingBlock`, `ChatContainer`, `ScrollProgress`, `NumberInput`, `PromptInput`, `TagsInput`, `Trace`, `Transfer`, `Item`, `MultiSelect`, `Combobox`, `Progress`, `ToolCallCard`, `TreeSelect`, `TimePicker`).",
+      "Fixed 12-hour TimePicker display formatting (`17:00 PM` -> `05:00 PM`) in both React and Vue, added `--destructive-foreground` CSS variable, and synced dynamic `Terminal` commands prop updates.",
+    ],
+  },
+  { type: "h2", text: "1.3.0" },
+  { type: "h3", text: "Added" },
+  {
+    type: "list",
+    items: [
+      "**Top 50 Universal Primitives** — `AutoComplete`, `ChatContainer`, `CardChoice`, `TimePicker`, `ToolCallCard`, `TreeSelect`, `Popconfirm`, `Terminal`, `ScrollProgress`, and `ScrollShadow` across React 19 and Vue 3 / Nuxt 4.",
+      "**Blocks** — 65 copy-and-paste blocks: 16 sidebars, 5 logins, 5 signups, 5 OTP forms, 32 calendars, a dashboard and a products table.",
+      "**Charts** — 70 Recharts examples and 344 Apache ECharts examples.",
+      "**One-command installs** — every component, block and chart is published as a shadcn registry item under `/r/<name>.json`.",
     ],
   },
   { type: "h2", text: "1.1.3" },
@@ -81,6 +82,26 @@ export const docs: DocPage[] = [
       {
         type: "p",
         text: "DesignKit styles everything with CSS variables in OKLCH, the same convention as shadcn/ui. Components never hard-code colors; they read semantic tokens such as `--primary` and `--background`. Re-theming is changing variables, not editing components.",
+      },
+      { type: "h2", text: "Curated Design System Themes" },
+      {
+        type: "p",
+        text: "DesignKit ships 8 production-ready themes out of the box — **Default**, **Apple** (Cupertino HIG), **Vercel** (Geist), **Linear**, **Stripe**, **Supabase**, **GitHub** (Primer), and **Raycast**. Switch them dynamically with `data-theme=\"apple\"` or import a single standalone theme CSS file in React, Next.js, Vite, Nuxt 4, or Vue 3.",
+      },
+      {
+        type: "code",
+        title: "React / Next.js / Nuxt CSS import",
+        code: `// React / Next.js / Vite
+import "@ramekhchhoeng/designkit/styles.css";
+import "@ramekhchhoeng/designkit/themes/apple.css"; // or vercel.css, linear.css, stripe.css
+
+// Or switch dynamically at runtime with DesignKitThemeProvider:
+// <DesignKitThemeProvider defaultTheme="vercel">{children}</DesignKitThemeProvider>
+
+// Nuxt 4 (nuxt.config.ts)
+export default defineNuxtConfig({
+  css: ["~/assets/css/tailwind.css", "@ramekhchhoeng/designkit/themes/apple.css"],
+});`,
       },
       { type: "h2", text: "The fastest way" },
       {

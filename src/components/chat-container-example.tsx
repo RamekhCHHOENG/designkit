@@ -39,3 +39,5 @@ export function ChatContainerExample() {
     </div>
   );
 }
+
+export default ChatContainerExample;

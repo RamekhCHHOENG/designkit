@@ -73,6 +73,7 @@ const isUser = computed(() => props.role === "user");
         >
           <button
             type="button"
+            aria-label="Previous response"
             :disabled="branchIndex <= 0"
             @click="emit('branch-change', branchIndex - 1)"
             class="hover:text-foreground disabled:opacity-40"
@@ -82,6 +83,7 @@ const isUser = computed(() => props.role === "user");
           <span>{{ branchIndex + 1 }} / {{ branchTotal }}</span>
           <button
             type="button"
+            aria-label="Next response"
             :disabled="branchIndex >= branchTotal - 1"
             @click="emit('branch-change', branchIndex + 1)"
             class="hover:text-foreground disabled:opacity-40"

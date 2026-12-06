@@ -141,6 +141,7 @@ export function Transfer({
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-3 text-muted-foreground" />
             <input
               type="text"
+              aria-label={`Search ${panelTitle}`}
               value={searchValue}
               onChange={(e) => setSearchFn(e.target.value)}
               placeholder="Search..."
@@ -155,39 +156,39 @@ export function Transfer({
             items.map((item) => {
               const isChecked = selectedSet.has(item.key);
               return (
-                <li
-                  key={item.key}
-                  onClick={() => !item.disabled && toggleFn(item.key)}
-                  className={cn(
-                    "flex items-start gap-2.5 rounded-lg px-2.5 py-1.5 text-xs cursor-pointer select-none transition-colors",
-                    item.disabled && "opacity-40 cursor-not-allowed",
-                    isChecked
-                      ? "bg-primary/10 text-primary font-medium"
-                      : "text-foreground hover:bg-muted"
-                  )}
-                >
-                  <input
-                    type="checkbox"
-                    checked={isChecked}
-                    disabled={item.disabled}
-                    onChange={() => {}}
-                    className="mt-0.5 size-3.5 rounded border-muted-foreground/40 accent-primary cursor-pointer"
-                  />
-                  <div className="flex flex-col min-w-0">
-                    <span className="truncate">{item.title}</span>
-                    {item.description && (
-                      <span className="text-[10px] text-muted-foreground truncate">
-                        {item.description}
-                      </span>
+                <li key={item.key}>
+                  <label
+                    className={cn(
+                      "flex items-start gap-2.5 rounded-lg px-2.5 py-1.5 text-xs cursor-pointer select-none transition-colors",
+                      item.disabled && "opacity-40 cursor-not-allowed",
+                      isChecked
+                        ? "bg-primary/10 text-primary font-medium"
+                        : "text-foreground hover:bg-muted"
                     )}
-                  </div>
+                  >
+                    <input
+                      type="checkbox"
+                      checked={isChecked}
+                      disabled={item.disabled}
+                      onChange={() => !item.disabled && toggleFn(item.key)}
+                      className="mt-0.5 size-3.5 rounded border-muted-foreground/40 accent-primary cursor-pointer"
+                    />
+                    <div className="flex flex-col min-w-0">
+                      <span className="truncate">{item.title}</span>
+                      {item.description && (
+                        <span className="text-[10px] text-muted-foreground truncate">
+                          {item.description}
+                        </span>
+                      )}
+                    </div>
+                  </label>
                 </li>
               );
             })
           ) : (
-            <div className="py-8 text-center text-xs text-muted-foreground">
+            <li className="py-8 text-center text-xs text-muted-foreground list-none">
               No items
-            </div>
+            </li>
           )}
         </ul>
       </div>
@@ -217,6 +218,7 @@ export function Transfer({
           disabled={leftItems.length === 0}
           onClick={moveAllRight}
           title="Move all right"
+          aria-label="Move all right"
           className="flex size-7 items-center justify-center rounded-lg border bg-background text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-30 disabled:pointer-events-none transition-all shadow-2xs"
         >
           <ChevronsRight className="size-3.5" />
@@ -226,6 +228,7 @@ export function Transfer({
           disabled={selectedLeft.size === 0}
           onClick={moveRight}
           title="Move selected right"
+          aria-label="Move selected right"
           className="flex size-7 items-center justify-center rounded-lg border bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-30 disabled:pointer-events-none transition-all shadow-2xs"
         >
           <ChevronRight className="size-3.5" />
@@ -235,6 +238,7 @@ export function Transfer({
           disabled={selectedRight.size === 0}
           onClick={moveLeft}
           title="Move selected left"
+          aria-label="Move selected left"
           className="flex size-7 items-center justify-center rounded-lg border bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-30 disabled:pointer-events-none transition-all shadow-2xs"
         >
           <ChevronLeft className="size-3.5" />
@@ -244,6 +248,7 @@ export function Transfer({
           disabled={rightItems.length === 0}
           onClick={moveAllLeft}
           title="Move all left"
+          aria-label="Move all left"
           className="flex size-7 items-center justify-center rounded-lg border bg-background text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-30 disabled:pointer-events-none transition-all shadow-2xs"
         >
           <ChevronsLeft className="size-3.5" />

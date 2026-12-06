@@ -10,7 +10,8 @@ interface Link {
 }
 
 const links: Link[] = [
-  { text: "Workspace Projects", href: "/projects", isNew: true },
+  { text: "Themes", href: "/themes", isNew: true },
+  { text: "Workspace Projects", href: "/projects" },
   { text: "Extended", href: "/extended" },
   { text: "Layouts", href: "/layouts" },
   {
@@ -98,7 +99,8 @@ function checkIfMobile() {
               />
             </svg>
           </a>
-          <!-- Theme Toggle -->
+          <!-- Theme Preset & Dark Mode Toggle -->
+          <ThemePresetSwitcher />
           <ThemeToggle />
           <!-- Mobile Menu -->
           <DropdownMenu v-if="isMobile">

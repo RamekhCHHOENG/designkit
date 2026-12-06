@@ -166,7 +166,6 @@ watch(searchQuery, (newQ) => {
 
 <template>
   <div
-    role="tree"
     data-slot="file-tree"
     :class="
       cn(
@@ -194,6 +193,7 @@ watch(searchQuery, (newQ) => {
       <input
         v-model="searchQuery"
         type="text"
+        aria-label="Search files"
         placeholder="Search files…"
         class="w-full rounded-lg border bg-muted/30 pl-7 pr-3 py-1 text-xs outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20 transition-all font-mono placeholder:font-sans"
       />
@@ -201,16 +201,20 @@ watch(searchQuery, (newQ) => {
 
     <!-- Tree Body -->
     <div class="max-h-80 overflow-auto">
-      <ul v-if="filteredData.length > 0" class="flex flex-col gap-0.5">
+      <ul v-if="filteredData.length > 0" role="tree" :aria-label="title" class="flex flex-col gap-0.5">
         <template v-for="node in filteredData" :key="node.id">
           <!-- Recursive template -->
-          <li class="select-none text-xs">
+          <li
+            role="treeitem"
+            :aria-selected="currentSelectedId === node.id"
+            :aria-expanded="(node.isFolder || node.children) ? expandedIds.has(node.id) : undefined"
+            class="select-none text-xs"
+          >
             <div
-              role="treeitem"
-              :aria-selected="currentSelectedId === node.id"
+              tabindex="0"
               :class="
                 cn(
-                  'flex items-center gap-1.5 rounded-md px-2 py-1 cursor-pointer transition-colors group',
+                  'flex items-center gap-1.5 rounded-md px-2 py-1 cursor-pointer transition-colors group outline-none focus-visible:ring-2 focus-visible:ring-ring',
                   currentSelectedId === node.id
                     ? 'bg-primary text-primary-foreground font-medium'
                     : 'text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -222,11 +226,10 @@ watch(searchQuery, (newQ) => {
               }"
             >
               <!-- Folder Chevron -->
-              <button
+              <span
                 v-if="node.isFolder || node.children"
-                type="button"
-                class="p-0.5 hover:text-foreground transition-transform"
-                @click.stop="(e) => toggleFolder(node.id, e)"
+                aria-hidden="true"
+                class="p-0.5 transition-transform"
               >
                 <ChevronRight
                   :class="
@@ -236,7 +239,7 @@ watch(searchQuery, (newQ) => {
                     )
                   "
                 />
-              </button>
+              </span>
               <span v-else class="w-3" />
 
               <!-- Icon -->
@@ -265,7 +268,7 @@ watch(searchQuery, (newQ) => {
                   cn(
                     'rounded px-1.5 py-0.2 text-[9px] font-sans uppercase tracking-wider font-semibold',
                     currentSelectedId === node.id
-                      ? 'bg-white/20 text-white'
+                      ? 'bg-primary-foreground/20 text-primary-foreground'
                       : 'bg-muted text-muted-foreground'
                   )
                 "
@@ -277,7 +280,7 @@ watch(searchQuery, (newQ) => {
                 :class="
                   cn(
                     'text-[10px] font-mono',
-                    currentSelectedId === node.id ? 'text-white/80' : 'text-muted-foreground/60'
+                    currentSelectedId === node.id ? 'text-primary-foreground/80' : 'text-muted-foreground/60'
                   )
                 "
               >
@@ -290,13 +293,16 @@ watch(searchQuery, (newQ) => {
               v-if="(node.isFolder || node.children) && expandedIds.has(node.id) && node.children"
               class="relative pl-3.5 border-l border-border/40 ml-2 mt-0.5"
             >
-              <ul class="flex flex-col gap-0.5">
+              <ul role="group" class="flex flex-col gap-0.5">
                 <li
                   v-for="subNode in node.children"
                   :key="subNode.id"
+                  role="treeitem"
+                  :aria-selected="currentSelectedId === subNode.id"
+                  tabindex="0"
                   :class="
                     cn(
-                      'flex items-center gap-1.5 rounded-md px-2 py-1 cursor-pointer transition-colors group select-none',
+                      'flex items-center gap-1.5 rounded-md px-2 py-1 cursor-pointer transition-colors group select-none outline-none focus-visible:ring-2 focus-visible:ring-ring',
                       currentSelectedId === subNode.id
                         ? 'bg-primary text-primary-foreground font-medium'
                         : 'text-muted-foreground hover:bg-muted hover:text-foreground'

@@ -53,6 +53,7 @@ export function RadioCardGroup({
       }}
     >
       <div
+        data-slot="radio-card-group"
         role="radiogroup"
         className={cn("grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3", className)}
         {...props}
@@ -106,6 +107,7 @@ export function RadioCard({
 
   return (
     <div
+      data-slot="radio-card"
       role="radio"
       aria-checked={isSelected}
       aria-disabled={isDisabled}
@@ -232,6 +234,7 @@ export function CheckboxCard({
 
   return (
     <div
+      data-slot="checkbox-card"
       role="checkbox"
       aria-checked={isChecked}
       aria-disabled={disabled}

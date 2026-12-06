@@ -11,6 +11,7 @@ function Progress({
   return (
     <ProgressPrimitive.Root
       value={value}
+      aria-label={!children && !props["aria-labelledby"] ? (props["aria-label"] ?? "Progress") : props["aria-label"]}
       data-slot="progress"
       className={cn("flex flex-wrap gap-3", className)}
       {...props}

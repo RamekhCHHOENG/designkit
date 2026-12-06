@@ -720,6 +720,12 @@
     "url": "https://designkit-smoky.vercel.app/r/textarea.json"
   },
   {
+    "name": "theme-provider",
+    "type": "registry:ui",
+    "title": "Theme Provider",
+    "url": "https://designkit-smoky.vercel.app/r/theme-provider.json"
+  },
+  {
     "name": "thinking-block",
     "type": "registry:ui",
     "title": "Thinking Block",

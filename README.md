@@ -74,18 +74,58 @@ See [`#installation`](https://designkit-smoky.vercel.app/#installation) for the 
 
 Every primitive under `src/components/ui/` is a real package export — there is no separate curated subset. That includes the full core set (`Accordion`, `Alert`, `AlertDialog`, `Avatar`, `Badge`, `Breadcrumb`, `Button`, `Calendar`, `Card`, `Carousel`, `Checkbox`, `Command`, `ContextMenu`, `Dialog`, `Drawer`, `DropdownMenu`, `Field`, `Input`, `Menubar`, `NavigationMenu`, `Popover`, `RadioGroup`, `Select`, `Sheet`, `Sidebar`, `Table`, `Tabs`, `Toast`, `Tooltip`, etc.) along with enriched enterprise primitives: `SegmentedControl`, `NumberInput`, `PasswordInput`, `PhoneInput`, `PaymentInput`, `TagsInput`, `ColorPicker`, `Rating`, `FileDropzone`, `MultiSelect`, `Tree`, `Stepper`, `Timeline`, `Tour`, `Statistic`, `Descriptions`, `RingProgress`, `CodeBlock`, `Tag`, `Spoiler`, `CopyButton`, `QRCode`, `Watermark`, `Result`, `FloatButton`, and `ImageCropper` — see the sidebar in the docs app for the complete, current list.
 
-## Theming
+## Theming & Curated Design Systems
 
-DesignKit uses the same OKLCH CSS custom properties as shadcn/ui — `--background`, `--foreground`, `--primary`, `--card`, `--border`, `--ring`, and so on (see `src/index.css` for the full token set). Override them at the application root when you need to match your product:
+DesignKit ships **8 production-ready, WCAG AA+ calibrated OKLCH themes** in both light and dark modes — ready to drop into any React, Next.js, Vite, Nuxt 3/4, or Vue 3 workspace:
 
-```css
-:root {
-  --primary: oklch(0.55 0.2 260);
-  --primary-foreground: oklch(0.98 0 0);
+| Theme | Style | Standalone CSS Export |
+|-------|-------|-----------------------|
+| **DesignKit** (`default`) | Balanced Nova neutral with Geist | `@ramekhchhoeng/designkit/themes/default.css` |
+| **Apple** (`apple`) | Cupertino HIG · SF Pro, Apple System Blue, continuous 12px corners & vibrancy | `@ramekhchhoeng/designkit/themes/apple.css` |
+| **Vercel** (`vercel`) | Geist · High-contrast monochrome, obsidian dark & crisp 6px corners | `@ramekhchhoeng/designkit/themes/vercel.css` |
+| **Linear** (`linear`) | Precision craft · Linear Indigo & cool slate dark layering | `@ramekhchhoeng/designkit/themes/linear.css` |
+| **Stripe** (`stripe`) | Fintech polish · Blurple & deep navy ink | `@ramekhchhoeng/designkit/themes/stripe.css` |
+| **Supabase** (`supabase`) | Developer studio · Emerald & charcoal | `@ramekhchhoeng/designkit/themes/supabase.css` |
+| **GitHub** (`github`) | Primer · `#0D1117` dark & Primer Blue | `@ramekhchhoeng/designkit/themes/github.css` |
+| **Raycast** (`raycast`) | Expressive coral & tactile graphite | `@ramekhchhoeng/designkit/themes/raycast.css` |
+
+### React / Next.js / Vite usage
+
+```tsx
+import { DesignKitThemeProvider, ThemePresetPicker } from "@ramekhchhoeng/designkit";
+import "@ramekhchhoeng/designkit/styles.css";
+
+// Dynamic multi-theme switching (persists data-theme="apple" | "vercel" | ...):
+export function App({ children }: { children: React.ReactNode }) {
+  return (
+    <DesignKitThemeProvider defaultTheme="apple">
+      <ThemePresetPicker />
+      {children}
+    </DesignKitThemeProvider>
+  );
 }
 ```
 
-Add a `.dark` class to the root element to switch to the included dark tokens — DesignKit's own docs site does this via [`next-themes`](https://github.com/pacocoursey/next-themes)'s `<ThemeProvider attribute="class">`, and any class-based theme toggler works the same way.
+Or lock an app to one theme with zero runtime JS:
+
+```tsx
+import "@ramekhchhoeng/designkit/styles.css";
+import "@ramekhchhoeng/designkit/themes/vercel.css";
+```
+
+### Nuxt 3/4 & Vue 3 usage
+
+```ts
+// nuxt.config.ts
+export default defineNuxtConfig({
+  css: [
+    "~/assets/css/tailwind.css",
+    "@ramekhchhoeng/designkit/themes/apple.css", // or @ramekhchhoeng/designkit/themes.css for all 8 themes
+  ],
+});
+```
+
+Add a `.dark` class to the root element to switch to dark tokens (`next-themes` in React or `@nuxtjs/color-mode` in Nuxt), or customize tokens live on the [Themes page](https://designkit-smoky.vercel.app/#themes).
 
 ## MCP server
 

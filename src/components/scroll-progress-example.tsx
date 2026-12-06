@@ -52,3 +52,5 @@ export function ScrollProgressExample() {
     </div>
   );
 }
+
+export default ScrollProgressExample;

@@ -18,6 +18,7 @@ const GROUPS: Record<string, string> = {
   separator: "Layout",
   sidebar: "Layout",
   spotlight: "Layout",
+  "theme-provider": "Layout",
 
   button: "Forms",
   "button-group": "Forms",
@@ -186,6 +187,7 @@ export const NEW_COMPONENTS: ReadonlySet<string> = new Set([
   "terminal",
   "scroll-progress",
   "scroll-shadow",
+  "theme-provider",
 ]);
 
 // UI primitive slugs come from the filenames alone (their content isn't

@@ -83,8 +83,8 @@ export function FileTree({
 
   const activeSelectedId = controlledSelectedId ?? selectedId;
 
-  const toggleFolder = (id: string, e: React.MouseEvent) => {
-    e.stopPropagation();
+  const toggleFolder = (id: string, e?: React.MouseEvent | React.KeyboardEvent) => {
+    e?.stopPropagation();
     setExpandedIds((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
@@ -152,38 +152,58 @@ export function FileTree({
 
   const renderTree = (nodes: FileTreeNode[], depth = 0) => {
     return (
-      <ul className="flex flex-col gap-0.5">
+      <ul
+        role={depth === 0 ? "tree" : "group"}
+        aria-label={depth === 0 ? title : undefined}
+        className="flex flex-col gap-0.5"
+      >
         {nodes.map((node) => {
           const isFolder = node.isFolder || Boolean(node.children);
           const isExpanded = expandedIds.has(node.id);
           const isSelected = activeSelectedId === node.id;
 
           return (
-            <li key={node.id} className="select-none text-xs">
+            <li
+              key={node.id}
+              role="treeitem"
+              aria-selected={isSelected}
+              aria-expanded={isFolder ? isExpanded : undefined}
+              className="select-none text-xs"
+            >
               <div
-                role="treeitem"
-                aria-selected={isSelected}
                 tabIndex={0}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-md px-2 py-1 cursor-pointer transition-colors group",
+                  "flex items-center gap-1.5 rounded-md px-2 py-1 cursor-pointer transition-colors group outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   isSelected
                     ? "bg-primary text-primary-foreground font-medium"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
                 style={{ paddingLeft: `${depth * 14 + 8}px` }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    if (isFolder) toggleFolder(node.id, e);
+                    handleSelect(node);
+                  } else if (e.key === "ArrowRight" && isFolder && !isExpanded) {
+                    e.preventDefault();
+                    toggleFolder(node.id, e);
+                  } else if (e.key === "ArrowLeft" && isFolder && isExpanded) {
+                    e.preventDefault();
+                    toggleFolder(node.id, e);
+                  }
+                }}
                 onClick={() => {
                   if (isFolder) {
-                    toggleFolder(node.id, {} as any);
+                    toggleFolder(node.id);
                   }
                   handleSelect(node);
                 }}
               >
                 {/* Chevron for folder */}
                 {isFolder ? (
-                  <button
-                    type="button"
-                    className="p-0.5 hover:text-foreground transition-transform"
-                    onClick={(e) => toggleFolder(node.id, e)}
+                  <span
+                    aria-hidden="true"
+                    className="p-0.5 transition-transform"
                   >
                     <ChevronRight
                       className={cn(
@@ -191,7 +211,7 @@ export function FileTree({
                         isExpanded ? "rotate-90" : ""
                       )}
                     />
-                  </button>
+                  </span>
                 ) : (
                   <span className="w-3" />
                 )}
@@ -222,7 +242,7 @@ export function FileTree({
                     className={cn(
                       "rounded px-1.5 py-0.2 text-[9px] font-sans uppercase tracking-wider font-semibold",
                       isSelected
-                        ? "bg-white/20 text-white"
+                        ? "bg-primary-foreground/20 text-primary-foreground"
                         : "bg-muted text-muted-foreground"
                     )}
                   >
@@ -233,7 +253,7 @@ export function FileTree({
                   <span
                     className={cn(
                       "text-[10px] font-mono",
-                      isSelected ? "text-white/80" : "text-muted-foreground/60"
+                      isSelected ? "text-primary-foreground/80" : "text-muted-foreground/60"
                     )}
                   >
                     {node.size}
@@ -247,6 +267,7 @@ export function FileTree({
                   <div
                     className="absolute left-0 top-0 bottom-0 border-l border-border/40"
                     style={{ left: `${depth * 14 + 14}px` }}
+                    aria-hidden="true"
                   />
                   {renderTree(node.children, depth + 1)}
                 </div>
@@ -260,7 +281,6 @@ export function FileTree({
 
   return (
     <div
-      role="tree"
       data-slot="file-tree"
       className={cn(
         "flex flex-col rounded-xl border bg-card text-card-foreground p-3 shadow-xs",
@@ -292,6 +312,7 @@ export function FileTree({
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3 text-muted-foreground/70" />
           <input
             type="text"
+            aria-label="Search files"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search files…"

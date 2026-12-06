@@ -54,15 +54,22 @@ export function TreeSelect({
 
   const containerRef = React.useRef<HTMLDivElement>(null);
 
-  // Close when clicking outside
+  // Close when clicking outside or pressing Escape
   React.useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setIsOpen(false);
       }
     };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   const toggleExpand = (id: string, e: React.MouseEvent) => {
@@ -155,6 +162,7 @@ export function TreeSelect({
             {hasChildren ? (
               <button
                 type="button"
+                aria-label={isExpanded ? `Collapse ${node.label}` : `Expand ${node.label}`}
                 onClick={(e) => toggleExpand(node.id, e)}
                 className="size-4 shrink-0 rounded flex items-center justify-center hover:bg-muted-foreground/20 text-muted-foreground"
               >
@@ -184,10 +192,12 @@ export function TreeSelect({
   };
 
   return (
-    <div ref={containerRef} className={cn("relative inline-block w-full sm:w-72", className)}>
+    <div ref={containerRef} data-slot="tree-select" className={cn("relative inline-block w-full sm:w-72", className)}>
       <button
         type="button"
         disabled={disabled}
+        aria-expanded={isOpen}
+        aria-haspopup="tree"
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
           "flex min-h-9 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-1.5 text-sm shadow-xs transition-colors text-start",
@@ -236,6 +246,7 @@ export function TreeSelect({
               <Search className="size-3.5 text-muted-foreground absolute left-2 pointer-events-none" />
               <input
                 type="text"
+                aria-label="Search nodes"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search nodes..."

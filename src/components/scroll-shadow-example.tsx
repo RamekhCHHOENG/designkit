@@ -57,3 +57,5 @@ export function ScrollShadowExample() {
     </div>
   );
 }
+
+export default ScrollShadowExample;
